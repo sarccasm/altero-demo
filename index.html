@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Медичний центр «Альтеро», Чернівці</title>
-<meta name="description" content="Медичний центр «Альтеро» у Чернівцях: кардіолог, ревматолог, невролог, ендокринолог. Запис за телефоном 066 505 8700.">
+<meta name="description" content="Медичний центр «Альтеро» у Чернівцях: кардіолог, ревматолог, невролог, ендокринолог. Запис за телефоном 066 505 87 00.">
 <style>
   :root {
     --bg: #f7f5ef;
@@ -12,115 +12,149 @@
     --text: #1c2624;
     --muted: #5d6b68;
     --accent: #0f8b8d;
-    --accent-2: #5fc4b5;
+    --accent-deep: #0b6e70;
+    --accent-soft: #e3f2f0;
     --sage: #849671;
     --line: #e3e0d6;
-    --radius: 20px;
+    --radius: 22px;
     --serif: Georgia, "Times New Roman", "Noto Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.6;
-  }
+  body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.65; -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
-  .container { width: min(1100px, 92%); margin: 0 auto; }
+  img { display: block; max-width: 100%; }
+  .container { width: min(1180px, 92%); margin: 0 auto; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+  .eyebrow { color: var(--accent-deep); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .18em; }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(246,251,250,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-  .logo { font-weight: 800; font-size: 1.05rem; color: var(--accent); white-space: nowrap; }
-  nav ul { display: flex; gap: 22px; list-style: none; color: var(--muted); }
-  nav a { white-space: nowrap; }
+  /* header */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(247,245,239,.86); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  header.scrolled { border-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 20px; }
+  .logo { font-family: var(--serif); font-size: 1.2rem; color: var(--accent-deep); white-space: nowrap; }
+  nav ul { display: flex; gap: 26px; list-style: none; color: var(--muted); font-size: .95rem; }
+  nav a { white-space: nowrap; transition: color .2s; }
   nav a:hover { color: var(--text); }
-  .btn {
-    display: inline-block; padding: 12px 22px; border-radius: 999px;
-    background: var(--accent); color: #fff; font-weight: 600; transition: background .2s, transform .2s;
-  }
-  .btn:hover { background: #0c7476; transform: translateY(-2px); }
-  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: .95rem; box-shadow: 0 10px 24px -12px rgba(15,139,141,.7); transition: background .2s, transform .2s, box-shadow .2s; }
+  .btn:hover { background: var(--accent-deep); transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(15,139,141,.8); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid #cfcabd; box-shadow: none; }
+  .btn.ghost:hover { border-color: var(--accent); color: var(--accent-deep); background: transparent; }
 
-  .hero { padding: 120px 0 100px; position: relative; overflow: hidden; }
-  .hero::before, .hero::after {
-    content: ""; position: absolute; border-radius: 50%; filter: blur(60px); z-index: -1; opacity: .5;
-    animation: drift 14s ease-in-out infinite alternate;
-  }
-  .hero::before { width: 420px; height: 420px; top: -120px; right: -80px; background: #bfe8e2; }
-  .hero::after { width: 360px; height: 360px; bottom: -140px; left: -60px; background: #dfe7cf; animation-delay: -6s; }
-  @keyframes drift { to { transform: translate(40px, 30px) scale(1.08); } }
-  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  .hero .container > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
-  .hero .container > *:nth-child(2) { animation-delay: .12s; }
-  .hero .container > *:nth-child(3) { animation-delay: .24s; }
-  .hero .container > *:nth-child(4) { animation-delay: .36s; }
-  .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: .9rem; margin-bottom: 22px; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
-  h1 { font-size: clamp(2.4rem, 5.8vw, 3.9rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 840px; margin-bottom: 22px; }
-  h1 em { font-style: italic; color: var(--accent); }
-  .lead { color: var(--muted); font-size: 1.12rem; max-width: 620px; margin-bottom: 36px; }
+  /* hero */
+  .hero { position: relative; padding: 70px 0 110px; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .hero::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(closest-side, #bfe8e2, transparent 70%); top: -180px; right: -140px; z-index: -1; animation: drift 16s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(-30px, 40px) scale(1.06); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  .rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+  .rise.d1 { animation-delay: .1s; } .rise.d2 { animation-delay: .22s; } .rise.d3 { animation-delay: .34s; }
+  .hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.2rem); line-height: 1.05; margin: 18px 0 24px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 1.12rem; max-width: 520px; margin-bottom: 36px; }
   .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 28px; margin-top: 44px; color: var(--muted); font-size: .92rem; flex-wrap: wrap; }
+  .hero-meta strong { display: block; font-family: var(--serif); font-size: 1.5rem; color: var(--text); font-weight: 400; }
+  .photo { position: relative; border-radius: 28px; overflow: hidden; background: linear-gradient(160deg, #cfe9e4, #e9efe0 60%, #f1ebdc); aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -40px rgba(11,110,112,.45); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo-tag { position: absolute; left: 20px; bottom: 20px; background: rgba(255,255,255,.92); padding: 12px 18px; border-radius: 16px; font-size: .9rem; backdrop-filter: blur(6px); box-shadow: 0 10px 30px -12px rgba(0,0,0,.25); }
+  .photo-tag strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.05rem; }
 
-  section { padding: 90px 0; }
-  .eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
-  h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.02em; margin: 10px 0 14px; }
-  .sub { color: var(--muted); max-width: 640px; }
+  section { padding: 110px 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 56px; }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.12; margin-top: 12px; }
+  .sub { color: var(--muted); max-width: 520px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 44px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; transition: transform .3s, box-shadow .3s, border-color .3s; }
-  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(15,139,141,.35); border-color: #c9e3df; }
-  .btn { box-shadow: 0 6px 18px -8px rgba(15,139,141,.6); }
-  .card .icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #e3f4f2; font-size: 1.3rem; margin-bottom: 16px; }
-  .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: .97rem; }
+  /* services */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 28px; transition: transform .35s, box-shadow .35s, border-color .35s; display: flex; flex-direction: column; }
+  .service:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -26px rgba(15,139,141,.45); border-color: #c9e3df; }
+  .service .num { font-family: var(--serif); font-style: italic; color: var(--sage); font-size: 1rem; }
+  .service h3 { font-size: 1.5rem; margin: 22px 0 10px; }
+  .service p { color: var(--muted); font-size: .97rem; flex: 1; }
+  .service .more { margin-top: 22px; color: var(--accent-deep); font-weight: 600; font-size: .92rem; }
 
-  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
-  .info .card p + p { margin-top: 8px; }
-  .info strong { color: var(--text); }
+  /* about */
+  .about { background: var(--surface); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-photos .photo { aspect-ratio: 3 / 4; border-radius: 22px; box-shadow: none; }
+  .about-photos .photo:nth-child(2) { margin-top: 48px; }
+  .about-text p { color: var(--muted); margin-top: 18px; font-size: 1.05rem; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 40px; }
+  .facts div { border-top: 1px solid var(--line); padding-top: 18px; }
+  .facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin-bottom: 4px; }
+  .facts span { color: var(--muted); font-size: .93rem; }
 
-  .contact-box { background: var(--accent); color: #fff; border-radius: 24px; padding: 60px 32px; text-align: center; }
-  .contact-box .eyebrow { color: #d6f3ef; }
-  .contact-box .sub { color: #e4f7f5; margin: 0 auto; }
-  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 30px 0 10px; }
-  .contact-links a { padding: 11px 20px; border-radius: 999px; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.4); transition: background .2s; }
-  .contact-links a:hover { background: rgba(255,255,255,.28); }
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 16px; }
+  .gallery .photo { border-radius: 22px; aspect-ratio: auto; height: 100%; box-shadow: none; }
+  .gallery .photo:first-child { grid-row: span 2; }
 
-  .notice { margin-top: 28px; font-size: .9rem; color: #d6f3ef; }
+  /* faq */
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin-top: 12px; transition: border-color .2s; }
+  details[open] { border-color: #bfdcd7; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); transition: transform .25s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin-top: 12px; }
+  .faq-wrap { max-width: 760px; }
 
-  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-top: 12px; }
-  summary { cursor: pointer; font-weight: 600; }
-  details p { color: var(--muted); margin-top: 10px; }
+  /* contact */
+  .contact { padding-top: 0; }
+  .contact-box { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--accent-deep), var(--accent) 60%, #3aa7a1); color: #fff; border-radius: 32px; padding: 80px 48px; text-align: center; }
+  .contact-box::after { content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); right: -120px; top: -140px; }
+  .contact-box .eyebrow { color: #cfeeea; }
+  .contact-box h2 { color: #fff; }
+  .contact-box .sub { color: #e2f6f3; margin: 0 auto; }
+  .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; position: relative; z-index: 1; }
+  .contact-links a { padding: 12px 22px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); transition: background .2s; }
+  .contact-links a:hover { background: rgba(255,255,255,.26); }
+  .notice { margin-top: 30px; font-size: .88rem; color: #cfeeea; position: relative; z-index: 1; }
 
-  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: .92rem; background: var(--surface); }
-  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  footer { border-top: 1px solid var(--line); padding: 50px 0 34px; color: var(--muted); font-size: .92rem; }
+  .foot { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; }
+  .foot strong { font-family: var(--serif); font-weight: 400; color: var(--text); font-size: 1.15rem; }
   .foot a:hover { color: var(--text); }
-  .foot-bottom { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .85rem; }
+  .foot-bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .84rem; }
 
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s, transform .7s; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
   .reveal.visible { opacity: 1; transform: none; }
 
-  @media (max-width: 900px) {
-    nav ul { display: none; }
+  @media (max-width: 1000px) {
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery .photo { height: 240px; }
+    .gallery .photo:first-child { grid-row: auto; grid-column: span 2; height: 320px; }
   }
-  @media (max-width: 760px) {
-    .info, .foot { grid-template-columns: 1fr; }
-    .hero { padding: 80px 0 70px; }
-    section { padding: 70px 0; }
+  @media (max-width: 900px) { nav ul { display: none; } }
+  @media (max-width: 640px) {
+    .services { grid-template-columns: 1fr; }
+    .foot { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery .photo:first-child { grid-column: auto; }
+    .contact-box { padding: 60px 26px; }
+    section { padding: 80px 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; scroll-behavior: auto !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .reveal { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
+<header id="top">
   <div class="container nav">
     <a href="#" class="logo">Медичний центр «Альтеро»</a>
     <nav>
       <ul>
         <li><a href="#services">Послуги</a></li>
         <li><a href="#about">Про центр</a></li>
+        <li><a href="#gallery">Галерея</a></li>
         <li><a href="#faq">Питання</a></li>
         <li><a href="#contact">Контакти</a></li>
       </ul>
@@ -130,58 +164,87 @@
 </header>
 
 <main>
-  <div class="hero">
-    <div class="container reveal">
-      <span class="badge">📍 Чернівці, вулиця Героїв Майдану, 190 А</span>
-      <h1>Медичний центр <em>«Альтеро»</em></h1>
-      <p class="lead">Консультації профільних лікарів: кардіолога, ревматолога, невролога та ендокринолога. Для запису зателефонуйте або напишіть нам в Instagram.</p>
-      <div class="cta">
-        <a href="tel:+380665058700" class="btn">Подзвонити: 066 505 87 00</a>
-        <a href="https://www.instagram.com/altero.mc/" target="_blank" rel="noopener" class="btn ghost">Instagram</a>
+  <section class="hero" style="padding-bottom: 90px;">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow rise">Чернівці · вулиця Героїв Майдану, 190 А</span>
+        <h1 class="rise d1">Турбота про здоров'я <em>на першому місці</em></h1>
+        <p class="lead rise d2">Консультації профільних лікарів: кардіолога, ревматолога, невролога та ендокринолога. Запишіться за телефоном або напишіть нам в Instagram.</p>
+        <div class="cta rise d3">
+          <a href="tel:+380665058700" class="btn">Подзвонити: 066 505 87 00</a>
+          <a href="https://www.instagram.com/altero.mc/" target="_blank" rel="noopener" class="btn ghost">Instagram</a>
+        </div>
+        <div class="hero-meta rise d3">
+          <div><strong>4</strong>напрями прийому</div>
+          <div><strong>4,5 ★</strong>за 27 відгуків</div>
+          <div><strong>3 600+</strong>підписників</div>
+        </div>
       </div>
-    </div>
-  </div>
-
-  <section id="services">
-    <div class="container">
-      <div class="reveal">
-        <span class="eyebrow">Послуги</span>
-        <h2>Напрями прийому</h2>
-        <p class="sub">Актуальний перелік послуг, ціни та графік уточнюйте за телефоном або в Instagram.</p>
-      </div>
-      <div class="grid">
-        <div class="card reveal"><div class="icon">❤️</div><h3>Кардіолог</h3><p>Консультація кардіолога щодо серця і судин.</p></div>
-        <div class="card reveal"><div class="icon">🦴</div><h3>Ревматолог</h3><p>Консультація ревматолога щодо суглобів і м'язово-скелетної системи.</p></div>
-        <div class="card reveal"><div class="icon">🧠</div><h3>Невролог</h3><p>Консультація невролога щодо нервової системи.</p></div>
-        <div class="card reveal"><div class="icon">⚖️</div><h3>Ендокринолог</h3><p>Консультація ендокринолога щодо обміну речовин і гормональної системи.</p></div>
+      <div class="photo rise d2" role="img" aria-label="Фото медичного центру">
+        <!-- Сюди вставте фото з Instagram або свою світлину: <img src="images/hero.jpg" alt=""> -->
+        <div class="photo-tag"><strong>Медичний центр «Альтеро»</strong>Прийом за записом</div>
       </div>
     </div>
   </section>
 
-  <section id="about">
+  <section id="services">
     <div class="container">
-      <div class="reveal">
-        <span class="eyebrow">Про центр</span>
-        <h2>Як нас знайти</h2>
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Послуги</span>
+          <h2>Профільні напрями</h2>
+        </div>
+        <p class="sub">Актуальні ціни та графік уточнюйте за телефоном або в розділі «Прайс» нашого Instagram.</p>
       </div>
-      <div class="info">
-        <div class="card reveal">
-          <h3>Адреса</h3>
-          <p>вулиця Героїв Майдану, 190 А, Чернівці, 58013</p>
-          <p><a href="https://maps.app.goo.gl/eL2iTbGWShfrPQQ18" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600;">Відкрити на карті →</a></p>
+      <div class="services">
+        <article class="service reveal"><span class="num">01</span><h3>Кардіолог</h3><p>Консультація щодо серця і судин, оцінка ризиків і подальший план обстеження.</p><span class="more">Записатися →</span></article>
+        <article class="service reveal"><span class="num">02</span><h3>Ревматолог</h3><p>Консультація щодо суглобів і м'язово-скелетної системи.</p><span class="more">Записатися →</span></article>
+        <article class="service reveal"><span class="num">03</span><h3>Невролог</h3><p>Консультація щодо роботи нервової системи та головних болів.</p><span class="more">Записатися →</span></article>
+        <article class="service reveal"><span class="num">04</span><h3>Ендокринолог</h3><p>Консультація щодо обміну речовин і гормональної системи.</p><span class="more">Записатися →</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="about-photos reveal">
+        <div class="photo"><!-- фото 2 --></div>
+        <div class="photo"><!-- фото 3 --></div>
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">Про центр</span>
+        <h2>Спокійна обстановка і уважний підхід</h2>
+        <p>«Альтеро» — медичний центр у Чернівцях, де ми приділяємо увагу кожному пацієнтові: спочатку розмова, потім обстеження та план дій.</p>
+        <div class="facts">
+          <div><strong>Чернівці</strong><span>вулиця Героїв Майдану, 190 А</span></div>
+          <div><strong>Запис</strong><span>телефоном або в Instagram</span></div>
+          <div><strong>Лікарі</strong><span>кардіолог, ревматолог, невролог, ендокринолог</span></div>
+          <div><strong>Відгуки</strong><span>4,5 з 5 за 27 оцінками на Google</span></div>
         </div>
-        <div class="card reveal">
-          <h3>Зв'язок</h3>
-          <p><strong>Телефон:</strong> 066 505 87 00</p>
-          <p><strong>Email:</strong> altero_med@ukr.net</p>
-          <p><strong>Instagram:</strong> @altero.mc</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Галерея</span>
+          <h2>Наш простір</h2>
         </div>
+      </div>
+      <div class="gallery reveal">
+        <div class="photo"><!-- фото 4 --></div>
+        <div class="photo"><!-- фото 5 --></div>
+        <div class="photo"><!-- фото 6 --></div>
+        <div class="photo"><!-- фото 7 --></div>
+        <div class="photo"><!-- фото 8 --></div>
       </div>
     </div>
   </section>
 
   <section id="faq">
-    <div class="container">
+    <div class="container faq-wrap">
       <div class="reveal">
         <span class="eyebrow">Питання</span>
         <h2>Часті питання</h2>
@@ -189,24 +252,24 @@
       <div class="reveal" style="margin-top: 30px;">
         <details><summary>Як записатися на прийом?</summary><p>Зателефонуйте за номером 066 505 87 00 або напишіть нам в Instagram чи на email.</p></details>
         <details><summary>Які ціни на консультації?</summary><p>Актуальний прайс уточнюйте за телефоном або в розділі «Прайс» нашого Instagram.</p></details>
-        <details><summary>До якого лікаря звернутися?</summary><p>Наш адміністратор підкаже, який спеціаліст потрібен, або ви можете обрати напрям у розділі «Послуги».</p></details>
+        <details><summary>До якого лікаря звернутися?</summary><p>Адміністратор підкаже, який спеціаліст потрібен, або ви можете обрати напрям у розділі «Послуги».</p></details>
       </div>
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="contact">
     <div class="container">
       <div class="contact-box reveal">
         <span class="eyebrow">Контакти</span>
-        <h2 style="color:#fff;">Запишіться на прийом</h2>
-        <p class="sub">Зателефонуйте або напишіть нам зручним способом.</p>
+        <h2>Запишіться на прийом</h2>
+        <p class="sub">Зателефонуйте або напишіть зручним способом.</p>
         <div class="contact-links">
           <a href="tel:+380665058700">📞 066 505 87 00</a>
           <a href="mailto:altero_med@ukr.net">✉️ altero_med@ukr.net</a>
           <a href="https://www.instagram.com/altero.mc/" target="_blank" rel="noopener">📸 @altero.mc</a>
           <a href="https://maps.app.goo.gl/eL2iTbGWShfrPQQ18" target="_blank" rel="noopener">📍 Як проїхати</a>
         </div>
-        <p class="notice">Інформація на сайті носить довідковий характер і не замінює консультацію лікаря.</p>
+        <p class="notice">Інформація на сайті має довідковий характер і не замінює консультацію лікаря.</p>
       </div>
     </div>
   </section>
@@ -215,7 +278,7 @@
 <footer>
   <div class="container foot">
     <div>
-      <strong style="color: var(--text);">Медичний центр «Альтеро»</strong>
+      <strong>Медичний центр «Альтеро»</strong>
       <p>вулиця Героїв Майдану, 190 А, Чернівці, 58013</p>
     </div>
     <div>
@@ -231,9 +294,11 @@
 </footer>
 
 <script>
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 </script>
 </body>
