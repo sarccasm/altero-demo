@@ -88,8 +88,9 @@
   .facts span { color: var(--muted); font-size: .93rem; }
 
   /* gallery */
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .gallery .photo { border-radius: 22px; aspect-ratio: 4 / 3; box-shadow: none; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gallery .photo { border-radius: 22px; aspect-ratio: 4 / 5; box-shadow: none; transition: transform .35s; }
+  .gallery .photo:hover { transform: translateY(-6px); }
 
   /* faq */
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin-top: 12px; transition: border-color .2s; }
@@ -124,13 +125,17 @@
   @media (max-width: 1000px) {
     .services { grid-template-columns: repeat(2, 1fr); }
     .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 48px; }
-    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .gallery .photo { height: 240px; }
-    .gallery .photo:first-child { grid-row: auto; grid-column: span 2; height: 320px; }
+    .gallery { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 900px) { nav ul { display: none; } }
   @media (max-width: 640px) {
     .services { grid-template-columns: 1fr; }
+    .logo { font-size: .95rem; }
+    .nav { gap: 10px; }
+    .nav .btn { padding: 10px 16px; font-size: .86rem; }
+    .hero h1 { font-size: 2.3rem; }
+    .hero-meta { gap: 20px; }
+    .gallery { grid-template-columns: 1fr; }
     .foot { grid-template-columns: 1fr; }
     .facts { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: 1fr; }
@@ -205,11 +210,7 @@
   </section>
 
   <section id="about" class="about">
-    <div class="container about-grid">
-      <div class="about-photos reveal">
-        <div class="photo"><img src="images/p3.jpg" alt="Медичний центр Альтеро"></div>
-        <div class="photo"><img src="images/p4.jpg" alt="Медичний центр Альтеро"></div>
-      </div>
+    <div class="container about-grid" style="grid-template-columns: 1fr; max-width: 820px;">
       <div class="about-text reveal">
         <span class="eyebrow">Про центр</span>
         <h2>Спокійна обстановка і уважний підхід</h2>
@@ -228,13 +229,14 @@
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">Галерея</span>
-          <h2>Наш простір</h2>
+          <span class="eyebrow">Поради</span>
+          <h2>Із нашого Instagram</h2>
         </div>
       </div>
       <div class="gallery reveal">
-        <div class="photo"><img src="images/p5.jpg" alt="Медичний центр Альтеро"></div>
-        <div class="photo"><img src="images/p6.jpg" alt="Медичний центр Альтеро"></div>
+        <a class="photo" href="https://www.instagram.com/altero.mc/" target="_blank" rel="noopener"><img src="images/p6.jpg" alt="Пост про ендометріоз"></a>
+        <a class="photo" href="https://www.instagram.com/altero.mc/" target="_blank" rel="noopener"><img src="images/p4.jpg" alt="Пост про здоров'я шлунку"></a>
+        <a class="photo" href="https://www.instagram.com/altero.mc/" target="_blank" rel="noopener"><img src="images/p3.jpg" alt="Пост про чоловіче здоров'я"></a>
       </div>
     </div>
   </section>
