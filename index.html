@@ -29,8 +29,9 @@
 
   header { position: sticky; top: 0; z-index: 10; background: rgba(246,251,250,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
   .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-  .logo { font-weight: 800; font-size: 1.15rem; color: var(--accent); }
-  nav ul { display: flex; gap: 26px; list-style: none; color: var(--muted); }
+  .logo { font-weight: 800; font-size: 1.05rem; color: var(--accent); white-space: nowrap; }
+  nav ul { display: flex; gap: 22px; list-style: none; color: var(--muted); }
+  nav a { white-space: nowrap; }
   nav a:hover { color: var(--text); }
   .btn {
     display: inline-block; padding: 12px 22px; border-radius: 999px;
@@ -97,8 +98,10 @@
   .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s, transform .7s; }
   .reveal.visible { opacity: 1; transform: none; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 900px) {
     nav ul { display: none; }
+  }
+  @media (max-width: 760px) {
     .info, .foot { grid-template-columns: 1fr; }
     .hero { padding: 80px 0 70px; }
     section { padding: 70px 0; }
