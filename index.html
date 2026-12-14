@@ -88,9 +88,8 @@
   .facts span { color: var(--muted); font-size: .93rem; }
 
   /* gallery */
-  .gallery { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 16px; }
-  .gallery .photo { border-radius: 22px; aspect-ratio: auto; height: 100%; box-shadow: none; }
-  .gallery .photo:first-child { grid-row: span 2; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .gallery .photo { border-radius: 22px; aspect-ratio: 4 / 3; box-shadow: none; }
 
   /* faq */
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; margin-top: 12px; transition: border-color .2s; }
@@ -181,7 +180,7 @@
         </div>
       </div>
       <div class="photo rise d2" role="img" aria-label="Фото медичного центру">
-        <!-- Сюди вставте фото з Instagram або свою світлину: <img src="images/hero.jpg" alt=""> -->
+        <img src="images/p1.jpg" alt="Медичний центр Альтеро">
         <div class="photo-tag"><strong>Медичний центр «Альтеро»</strong>Прийом за записом</div>
       </div>
     </div>
@@ -208,8 +207,8 @@
   <section id="about" class="about">
     <div class="container about-grid">
       <div class="about-photos reveal">
-        <div class="photo"><!-- фото 2 --></div>
-        <div class="photo"><!-- фото 3 --></div>
+        <div class="photo"><img src="images/p3.jpg" alt="Медичний центр Альтеро"></div>
+        <div class="photo"><img src="images/p4.jpg" alt="Медичний центр Альтеро"></div>
       </div>
       <div class="about-text reveal">
         <span class="eyebrow">Про центр</span>
@@ -234,11 +233,8 @@
         </div>
       </div>
       <div class="gallery reveal">
-        <div class="photo"><!-- фото 4 --></div>
-        <div class="photo"><!-- фото 5 --></div>
-        <div class="photo"><!-- фото 6 --></div>
-        <div class="photo"><!-- фото 7 --></div>
-        <div class="photo"><!-- фото 8 --></div>
+        <div class="photo"><img src="images/p5.jpg" alt="Медичний центр Альтеро"></div>
+        <div class="photo"><img src="images/p6.jpg" alt="Медичний центр Альтеро"></div>
       </div>
     </div>
   </section>
