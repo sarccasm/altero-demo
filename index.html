@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Демо сайт</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --surface: #141821;
+    --text: #e8ebf2;
+    --muted: #9aa3b5;
+    --accent: #6d7cff;
+    --accent-2: #22d3ee;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+  .container { width: min(1100px, 92%); margin: 0 auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: blur(12px);
+    background: rgba(11, 13, 18, 0.7);
+    border-bottom: 1px solid #1f2430;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; font-weight: 600; transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(109, 124, 255, .35); }
+  .btn.ghost { background: transparent; border: 1px solid #2a3142; color: var(--text); }
+
+  .hero { padding: 120px 0 100px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -20% -10% auto; height: 600px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(109,124,255,.35), transparent);
+    filter: blur(40px);
+  }
+  .badge {
+    display: inline-block; padding: 6px 14px; border: 1px solid #2a3142; border-radius: 999px;
+    color: var(--muted); font-size: .9rem; margin-bottom: 24px;
+  }
+  h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.08; letter-spacing: -0.03em; max-width: 880px; margin: 0 auto 24px; }
+  h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin: 0 auto 40px; }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 96px 0; }
+  .eyebrow { color: var(--accent-2); font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.02em; margin: 12px 0 16px; }
+  .sub { color: var(--muted); max-width: 600px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 48px; }
+  .card {
+    background: var(--surface); border: 1px solid #1f2430; border-radius: var(--radius);
+    padding: 28px; transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: #3a4358; }
+  .icon {
+    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(109,124,255,.15); color: var(--accent); font-size: 1.3rem; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .98rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; text-align: center; }
+  .stat-num { font-size: 2.8rem; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat-label { color: var(--muted); }
+
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 48px; }
+  .plan { background: var(--surface); border: 1px solid #1f2430; border-radius: var(--radius); padding: 36px 30px; display: flex; flex-direction: column; }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .plan h3 { font-size: 1.2rem; }
+  .price { font-size: 2.6rem; font-weight: 800; margin: 16px 0 8px; }
+  .price small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+  .plan ul { list-style: none; margin: 20px 0 28px; color: var(--muted); flex: 1; }
+  .plan li { padding: 6px 0; }
+  .plan li::before { content: "✓ "; color: var(--accent-2); }
+  .plan .btn { text-align: center; }
+
+  .quote { background: var(--surface); border: 1px solid #1f2430; border-radius: var(--radius); padding: 40px; font-size: 1.2rem; }
+  .quote cite { display: block; margin-top: 18px; color: var(--muted); font-size: .95rem; font-style: normal; }
+
+  details { background: var(--surface); border: 1px solid #1f2430; border-radius: 12px; padding: 20px 24px; margin-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  .contact-box { background: linear-gradient(135deg, rgba(109,124,255,.18), rgba(34,211,238,.10)); border: 1px solid #2a3142; border-radius: 24px; padding: 64px 32px; text-align: center; }
+  form { display: flex; gap: 12px; max-width: 520px; margin: 32px auto 0; flex-wrap: wrap; justify-content: center; }
+  input {
+    flex: 1 1 260px; padding: 14px 18px; border-radius: 999px; border: 1px solid #2a3142;
+    background: var(--bg); color: var(--text); font: inherit;
+  }
+  input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+  footer { border-top: 1px solid #1f2430; padding: 32px 0; color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    nav ul { display: none; }
+    .hero { padding: 80px 0 70px; }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">Бренд<span>.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#features">Переваги</a></li>
+        <li><a href="#pricing">Тарифи</a></li>
+        <li><a href="#faq">Питання</a></li>
+        <li><a href="#contact">Контакти</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn">Зв'язатися</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="container reveal">
+      <span class="badge">✨ Демо-версія сайту</span>
+      <h1>Сучасне рішення для вашого <em>бізнесу</em></h1>
+      <p class="lead">Короткий опис вашої пропозиції. Замініть цей текст на інформацію про вашу компанію, продукт або послугу.</p>
+      <div class="cta">
+        <a href="#pricing" class="btn">Почати</a>
+        <a href="#features" class="btn ghost">Дізнатися більше</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Переваги</span>
+        <h2>Чому обирають нас</h2>
+        <p class="sub">Три ключові переваги, які відрізняють вашу пропозицію від конкурентів.</p>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">⚡</div>
+          <h3>Швидкість</h3>
+          <p>Короткий опис переваги. Тут може бути ваш текст про швидкість роботи або запуску.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🛡️</div>
+          <h3>Надійність</h3>
+          <p>Короткий опис переваги. Тут може бути ваш текст про гарантії та безпеку.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎯</div>
+          <h3>Результат</h3>
+          <p>Короткий опис переваги. Тут може бути ваш текст про досягнуті результати.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container stats reveal">
+      <div><div class="stat-num">120+</div><div class="stat-label">Проєктів</div></div>
+      <div><div class="stat-num">98%</div><div class="stat-label">Задоволених клієнтів</div></div>
+      <div><div class="stat-num">5</div><div class="stat-label">Років досвіду</div></div>
+      <div><div class="stat-num">24/7</div><div class="stat-label">Підтримка</div></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Тарифи</span>
+        <h2>Оберіть свій план</h2>
+        <p class="sub">Прозорі ціни без прихованих платежів. Цифри є прикладом.</p>
+      </div>
+      <div class="pricing">
+        <div class="plan reveal">
+          <h3>Старт</h3>
+          <div class="price">$299 <small>/ разово</small></div>
+          <p class="sub">Для тих, хто тільки починає.</p>
+          <ul>
+            <li>Одна сторінка</li>
+            <li>Адаптивний дизайн</li>
+            <li>Базова форма зв'язку</li>
+          </ul>
+          <a href="#contact" class="btn ghost">Обрати</a>
+        </div>
+        <div class="plan featured reveal">
+          <h3>Бізнес</h3>
+          <div class="price">$799 <small>/ разово</small></div>
+          <p class="sub">Найпопулярніший вибір.</p>
+          <ul>
+            <li>До 5 сторінок</li>
+            <li>SEO-оптимізація</li>
+            <li>Аналітика і підключення соцмереж</li>
+            <li>Місяць підтримки</li>
+          </ul>
+          <a href="#contact" class="btn">Обрати</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Преміум</h3>
+          <div class="price">Індивідуально</div>
+          <p class="sub">Для складних проєктів.</p>
+          <ul>
+            <li>Необмежена кількість сторінок</li>
+            <li>Інтеграції та автоматизація</li>
+            <li>Персональний менеджер</li>
+          </ul>
+          <a href="#contact" class="btn ghost">Зв'язатися</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container reveal">
+      <div class="quote">
+        «Тут має бути відгук реального клієнта. Це демо-текст, який показує, як виглядатиме блок з відгуком.»
+        <cite>— Ім'я Прізвище, посада, компанія</cite>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Часті питання</h2>
+      </div>
+      <div class="reveal" style="margin-top: 32px;">
+        <details><summary>Скільки часу займає запуск?</summary><p>Зазвичай від одного до трьох тижнів, залежно від обсягу робіт.</p></details>
+        <details><summary>Чи можна змінювати контент самостійно?</summary><p>Так, ми налаштуємо зручний спосіб редагування тексту та зображень.</p></details>
+        <details><summary>Чи є гарантія?</summary><p>Так, ми надаємо гарантію на виконані роботи та безкоштовно виправляємо помилки.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <span class="eyebrow">Контакти</span>
+        <h2>Готові почати?</h2>
+        <p class="sub" style="margin: 0 auto;">Залиште email, і ми зв'яжемося з вами найближчим часом.</p>
+        <form onsubmit="event.preventDefault(); this.innerHTML='<p>Дякуємо! Ми зв\'яжемося з вами.</p>';">
+          <input type="email" required placeholder="Ваш email">
+          <button type="submit" class="btn">Надіслати</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© 2026 Бренд. Демо-сайт.</span>
+    <span>info@example.com</span>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
